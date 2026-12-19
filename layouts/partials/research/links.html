@@ -1,0 +1,7 @@
+<p class="research-links">
+  {{ with .Params.project_status }}<span class="research-status">{{ . | markdownify }}</span>{{ end }}
+  {{ with .Params.paper_url }}<a href="{{ . }}">Paper</a>{{ end }}
+  {{ with .Params.code_url }}<a href="{{ . }}">Code</a>{{ end }}
+  {{ with .Params.software_url }}<a href="{{ . }}">R package</a>{{ end }}
+  <a href="{{ .RelPermalink }}" aria-label="Project page: {{ .Title }}">Project page</a>
+</p>

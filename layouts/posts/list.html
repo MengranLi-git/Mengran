@@ -1,0 +1,39 @@
+{{ define "main" }}
+  {{ partial "components/list-article" . }}
+  <div class="bg-secondary-bg rounded px-6 research">
+    {{ range .Paginator.Pages }}
+      <article class="research-item{{ if .Params.project_thumb }} has-fig{{ end }}">
+        {{ if .Params.project_thumb }}
+          <a class="research-fig" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial (printf "research/%s.html" .Params.project_thumb) . }}</a>
+        {{ end }}
+        <div>
+          {{ with .Params.project_question }}<p class="research-question">{{ . }}</p>{{ end }}
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <p>{{ .Params.project_summary | default .Description }}</p>
+          {{ partial "research/links.html" . }}
+        </div>
+      </article>
+    {{ end }}
+  </div>
+  {{ template "_internal/pagination.html" . }}
+
+<style>
+  .research { color: var(--color-secondary-text); line-height: 1.65; }
+  .research p { margin: 0; max-width: 68ch; }
+  .research-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 2.25rem 0; }
+  .research-item + .research-item { border-top: 1px solid rgba(128, 128, 128, 0.28); }
+  .research-fig svg { display: block; width: 100%; height: auto; max-width: 420px; margin: 0 auto; }
+  .research-fig text { font-family: var(--fonts-eureka); font-size: 12px; fill: var(--color-secondary-text); }
+  .research-fig .hi { fill: var(--color-primary-text); font-weight: 600; }
+  .research .research-question { font-style: italic; margin-bottom: 0.35rem; }
+  .research h2 { font-size: 1.45rem; font-weight: 600; line-height: 1.3; margin: 0 0 0.6rem; color: var(--color-primary-text); text-wrap: balance; }
+  .research h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .research .research-links { margin-top: 0.9rem; font-size: 0.95rem; }
+  .research-links a { color: var(--color-primary-text); text-decoration: underline; text-underline-offset: 3px; margin-right: 1rem; white-space: nowrap; }
+  .research-links a:hover { text-decoration-thickness: 2px; }
+  .research-status { display: block; margin-bottom: 0.2rem; }
+  @media (min-width: 768px) {
+    .research-item.has-fig { grid-template-columns: 320px minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+  }
+</style>
+{{ end }}

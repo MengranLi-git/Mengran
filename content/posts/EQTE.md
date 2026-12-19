@@ -8,7 +8,9 @@ toc: true
 paper_url: https://arxiv.org/abs/2603.23309
 paper_pdf: https://arxiv.org/pdf/2603.23309
 project_area: Causal inference
-project_summary: "Estimating treatment effects in the far tail, where rare outcomes matter but direct data are scarce."
+project_question: "How much does a treatment change the rarest outcomes?"
+project_thumb: quantile-gap
+project_summary: "Treatment effects are hardest to estimate in the far tail, where data run out. TIEE combines information across quantile levels and anchors the tail with extreme value models."
 project_status: "arXiv preprint"
 project_methods:
 - Extreme quantiles

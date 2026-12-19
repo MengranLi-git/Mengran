@@ -7,8 +7,12 @@ draft: false
 toc: true
 paper_url: https://doi.org/10.1007/s10584-026-04366-3
 project_area: Climate extremes
-project_summary: "Testing how tail-dependence assumptions change climate extreme event attribution conclusions."
-project_status: "Published in Climatic Change, 2026; eFCM R package released on CRAN"
+code_url: https://github.com/MengranLi-git/tail-eea
+software_url: https://cran.r-project.org/package=eFCM
+project_question: "How far has climate change altered the risk of an extreme event?"
+project_thumb: tail-dependence
+project_summary: "The answer can depend on how a model ties extremes together across space. We compare three tail models and show that a misspecified one can give misleading attribution results."
+project_status: "Published in *Climatic Change*, 2026"
 project_methods:
 - Event attribution
 - Tail dependence

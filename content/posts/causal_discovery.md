@@ -11,7 +11,9 @@ hero_subtitle: "Extreme events don't propagate symmetrically. We turn this direc
 paper_url: https://arxiv.org/abs/2604.21620
 paper_pdf: https://arxiv.org/pdf/2604.21620
 project_area: Causal discovery
-project_summary: "Learning causal graph structure from the directional fingerprints left by multivariate extremes."
+project_question: "Which variables drive the extremes of others?"
+project_thumb: causal-graph
+project_summary: "Extremes are easier to predict from cause to effect than in reverse. S3ME uses this asymmetry to learn which variables are connected and in which direction."
 project_status: "arXiv preprint"
 project_methods:
 - Multivariate extremes
