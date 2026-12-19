@@ -8,7 +8,7 @@ draft: false
 
 **Mengran Li\***, Daniela Castro-Camilo (2026).  
 *On the importance of tail assumptions in climate extreme event attribution*.  
-*Climatic Change*, in press. [https://doi.org/10.1007/s10584-026-04366-3](https://doi.org/10.1007/s10584-026-04366-3)  
+*Climatic Change*, 180(1), article 1. [https://doi.org/10.1007/s10584-026-04366-3](https://doi.org/10.1007/s10584-026-04366-3)  
 [arXiv](https://arxiv.org/abs/2507.14019) | [Github](https://github.com/MengranLi-git/tail-eea)
 
 ---

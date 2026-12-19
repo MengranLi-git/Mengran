@@ -8,7 +8,7 @@ toc: true
 paper_url: https://doi.org/10.1007/s10584-026-04366-3
 project_area: Climate extremes
 project_summary: "Testing how tail-dependence assumptions change climate extreme event attribution conclusions."
-project_status: "Accepted in Climatic Change (in press); eFCM R package released on CRAN"
+project_status: "Published in Climatic Change, 2026; eFCM R package released on CRAN"
 project_methods:
 - Event attribution
 - Tail dependence
@@ -84,7 +84,7 @@ We applied the models to two distinct climate datasets: **European winter precip
 
 This project has led to significant outputs and recognition within the statistical and climate communities.
 
-* 📄 **Journal Article** *"On the importance of tail assumptions in climate extreme event attribution"* has been accepted in **Climatic Change** (in press).
+* 📄 **Journal Article** *"On the importance of tail assumptions in climate extreme event attribution"* has been published in **Climatic Change** (2026).
     [doi:10.1007/s10584-026-04366-3](https://doi.org/10.1007/s10584-026-04366-3) | [arXiv:2507.14019](https://arxiv.org/abs/2507.14019)
 * 🧰 **Software Release** Developed and released the **eFCM R package on CRAN**.
 * 🏆 **Major Award:** Received the **3rd Place Award** in the IASC Data Analysis Competition, resulting in an invited talk and award ceremony at the **ISI World Statistics Congress 2025**.

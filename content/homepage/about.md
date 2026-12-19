@@ -56,6 +56,7 @@ I am a Postdoctoral Research Associate at the University of Oxford. My research 
 
 <p style="font-size: 1.1em; color: var(--color-primary-text); line-height: 1.4; margin-bottom: 0.4em;"><strong>📢 News</strong></p>
 <ul style="font-size: 1em; color: var(--color-primary-text); line-height: 1.6; margin-top: 0;">
+  <li><strong>Dec 2026</strong> · Paper <a href="https://doi.org/10.1007/s10584-026-04366-3"><em>On the importance of tail assumptions in climate extreme event attribution</em></a> published in <em>Climatic Change</em>.</li>
   <li><strong>Sep 2026</strong> · Seminar talk, School of Mathematics and Statistics, University of Glasgow.</li>
   <li><strong>Aug 2026</strong> · Joined the Smith School of Enterprise and the Environment, University of Oxford.</li>
 </ul>
