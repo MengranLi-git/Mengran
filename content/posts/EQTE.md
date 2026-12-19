@@ -4,7 +4,11 @@ description: "Extreme quantile treatment effects (eQTEs) measure causal impacts 
 date: 2025-10-01
 weight: 2
 draft: false
-toc: true
+toc: false
+layout: distill
+eyebrow: Research project
+hero_status: true
+hero_subtitle: "How does a treatment change the rarest outcomes? We estimate causal effects in the far tail by combining information across quantile levels with extreme value models."
 paper_url: https://arxiv.org/abs/2603.23309
 paper_pdf: https://arxiv.org/pdf/2603.23309
 project_area: Causal inference
@@ -16,79 +20,68 @@ project_methods:
 - Extreme quantiles
 - Treatment effects
 - Tail calibration
+authors:
+- Mengran Li
 ---
 
-## Project Overview
+<p class="d-lead">
+Extreme quantile treatment effects (eQTEs) measure the causal impact of a treatment on the <b>tails</b> of an outcome distribution. Unlike average treatment effects, they capture how interventions affect rare, high-impact outcomes such as climate extremes, financial crashes or public health crises.
+</p>
 
-Extreme quantile treatment effects (eQTEs) measure the causal impact of a treatment on the tails of an outcome distribution. Unlike average treatment effects, eQTEs capture how interventions affect rare, high-impact outcomes—critical for understanding climate extremes, financial crashes, or public health crises where the tail behavior matters most.
+## The core idea
 
-Standard QTE methods struggle in extreme regimes due to data sparsity: by definition, extreme quantiles lie beyond observed data. Existing eQTE approaches rely on restrictive tail assumptions or apply interior-quantile theory that may not extend to the far tail. This creates a fundamental tension between the causal question (what is the treatment effect at extreme levels?) and the statistical challenge (how to estimate beyond observed data?).
+Standard methods for quantile treatment effects struggle in extreme regimes because data are sparse: the quantiles of interest lie at the edge of the observed data or beyond it. Existing eQTE approaches rely on restrictive tail assumptions, or on theory for interior quantiles that may not extend to the far tail.
 
-This project develops the **Tail-Calibrated Inverse Estimating Equation (TIEE)** framework, which bridges this gap by combining information across quantile levels while anchoring the tail using extreme value theory.
+{{< rawhtml >}}<figure class="d-figure d-figure-small">{{< /rawhtml >}}
+{{< research-fig "quantile-gap" >}}
+{{< rawhtml >}}<figcaption class="d-figure-caption"><b>Figure 1.</b> The effect at each quantile level is the gap between the treated and control curves (schematic). The gap of interest lies far in the tail, where few data are available.</figcaption></figure>{{< /rawhtml >}}
 
-### Goals
+## Method: TIEE
 
-1. **Unified Framework**: Develop an estimating equation approach that integrates interior quantile information with tail extrapolation in a principled manner.
+We develop the **Tail-Calibrated Inverse Estimating Equation (TIEE)** framework, which combines information across quantile levels and anchors the tail with extreme value theory.
 
-2. **Robust Inference**: Establish asymptotic properties and valid uncertainty quantification for extreme causal effects.
-
-3. **Practical Impact**: Enable causal attribution for rare events in environmental science, economics, and public health.
-
----
-
-## Methodology: The TIEE Framework
-
-The TIEE framework addresses the core challenge of extreme causal inference through three key innovations:
-
-| Component | Challenge | TIEE Solution |
+| Component | Challenge | TIEE solution |
 |:----------|:----------|:--------------|
-| **Tail Anchoring** | Extreme quantiles lack direct data | Use Extreme Value Theory (EVT) models for tail extrapolation |
-| **Information Borrowing** | Interior and tail estimates are disconnected | Unified estimating equation across all quantile levels |
-| **Causal Identification** | Treatment effects at extremes require careful handling | Inverse probability weighting adapted for tail regimes |
+| **Tail anchoring** | Extreme quantiles lack direct data | Extrapolate with a generalised Pareto model |
+| **Information borrowing** | Interior and tail estimates are disconnected | One estimating equation across all quantile levels |
+| **Causal identification** | Treated and control groups may not be comparable | Inverse probability weighting |
 
-**Core Innovation**: The TIEE estimator combines:
-- **Inverse estimating equations** for causal identification
-- **Tail calibration** using generalized Pareto distributions
-- **Cross-quantile information** to stabilize extreme estimates
+The tail model sits inside the estimating equation rather than being plugged in afterwards. We establish the asymptotic properties of the estimator, which give confidence intervals for the extreme effect.
 
-This allows valid inference at quantile levels where traditional methods fail, while properly propagating uncertainty from both the causal and extreme value components.
+## Results
 
----
+### Simulations
 
-## Key Findings
+We compare TIEE with three existing estimators under heavy and light tails.
 
-### Simulation Study
+- **Accuracy**: With heavy tails, TIEE has lower bias and variance than the Zhang–Firpo and Pickands estimators. Its advantage is clearest at the most extreme quantiles.
+- **Coverage**: TIEE gives the most reliable confidence intervals overall, with coverage close to the nominal level when tails are light.
+- **Robustness**: Estimates remain stable when the tail model or the propensity score model is misspecified, although the method is not formally doubly robust.
 
-Our simulations evaluated TIEE under different tail behaviours (light, exponential, heavy) and model misspecifications:
+### Real data
 
-- **Performance**: TIEE maintains valid coverage and low bias even at extreme quantiles (e.g., 0.99, 0.995) where standard QTE methods break down.
-- **Robustness**: The framework shows resilience to moderate misspecification of the tail model, thanks to information borrowing across quantile levels.
-- **Efficiency**: Leveraging interior quantile data improves precision compared to pure EVT extrapolation.
+<div class="d-cards">
+  <div class="d-card">
+    <div class="d-card-tag">Design</div>
+    <h4>Precipitation in the Austrian Alps</h4>
+    <p>We compare seasonal 7-day maximum precipitation in 1995–2020 with 1950–1980 at 23 stations, adjusting for atmospheric circulation, which affects both climate and rainfall.</p>
+  </div>
+  <div class="d-card">
+    <div class="d-card-tag">Finding</div>
+    <h4>Increases at most stations</h4>
+    <p>At the 99% quantile, TIEE estimates an increase at 17 of the 23 stations. Twelve increases and three decreases are significant at the 10% level.</p>
+  </div>
+</div>
 
-### Real Data Application: Austrian Alps Precipitation
+## Broader significance
 
-We applied TIEE to study the causal effect of anthropogenic warming on extreme precipitation in the Austrian Alps:
+The framework supports causal inference on rare, high-impact outcomes well beyond climate science. Examples include the effect of policy on tail risk in finance, and the effect of interventions on peak infection rates in epidemiology.
 
-- **Causal Question**: How has climate change altered the probability of extremely high precipitation events?
-- **Methodological Contribution**: TIEE enables observational causal attribution for rare events under a counterfactual framework.
-- **Scientific Insight**: The framework reveals how treatment effects vary across the outcome distribution—not just at the mean, but at the extremes where climate impacts are most consequential.
-
----
-
-## Impact & Outputs
-
-📄 **arXiv Preprint**  
-*Tail-Calibrated Estimation of Extreme Quantile Treatment Effects*  
-[arXiv:2603.23309](https://arxiv.org/abs/2603.23309) | [PDF](https://arxiv.org/pdf/2603.23309)
-
-🎯 **Broader Significance**  
-This framework establishes a new foundation for causal inference on rare, high-impact outcomes, with applications across:
-- **Environmental risk**: Climate extreme attribution
-- **Economics**: Tail risk in financial markets
-- **Public health**: Rare disease treatment effects
-
----
-
-**Status:** arXiv preprint
-
-**Paper:** [Tail-Calibrated Estimation of Extreme Quantile Treatment Effects](https://arxiv.org/abs/2603.23309)
+<div class="d-cta">
+  <h3 style="margin-top:0;">Read the paper</h3>
+  <p style="margin-bottom:0;"><em>Tail-Calibrated Estimation of Extreme Quantile Treatment Effects</em>, with the full theory, simulation design and the Austrian Alps application.</p>
+  <div class="d-cta-buttons">
+    <a class="d-btn d-btn-primary" href="https://arxiv.org/abs/2603.23309" target="_blank" rel="noopener">arXiv:2603.23309</a>
+    <a class="d-btn d-btn-ghost" href="https://arxiv.org/pdf/2603.23309" target="_blank" rel="noopener">PDF</a>
+  </div>
+</div>

@@ -1,5 +1,6 @@
 {{ define "main" }}
   {{ partial "components/list-article" . }}
+  <div class="container mx-auto px-4 mt-12">
   <div class="bg-secondary-bg rounded px-6 research">
     {{ range .Paginator.Pages }}
       <article class="research-item{{ if .Params.project_thumb }} has-fig{{ end }}">
@@ -14,6 +15,7 @@
         </div>
       </article>
     {{ end }}
+  </div>
   </div>
   {{ template "_internal/pagination.html" . }}
 

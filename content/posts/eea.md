@@ -4,7 +4,12 @@ description: Exploring how tail assumptions influence attribution of extreme cli
 date: 2025-07-01
 weight: 2
 draft: false
-toc: true
+toc: false
+layout: distill
+eyebrow: Research project
+hero_status: true
+paper_label: Climatic Change
+hero_subtitle: "How far has climate change altered the risk of an extreme event? We show how the answer depends on the way a model ties extremes together across space."
 paper_url: https://doi.org/10.1007/s10584-026-04366-3
 project_area: Climate extremes
 code_url: https://github.com/MengranLi-git/tail-eea
@@ -21,75 +26,75 @@ authors:
 - Mengran Li
 ---
 
-## Project Overview
+<p class="d-lead">
+Extreme event attribution (EEA) assesses how far human-induced climate change influences the probability and intensity of extreme weather events. It relies on models of the far tail, and <b>the choice of tail model can change the conclusion</b>.
+</p>
 
-Extreme Event Attribution (EEA) is a vital field that assesses the extent to which human-induced climate change influences the probability and intensity of specific extreme weather events. As these events are becoming more frequent and intense, the need for robust statistical tools to underpin these assessments is more critical than ever.
+## The core idea
 
-Attribution studies often rely on complex statistical models to characterize the behavior of rare events residing in the tail of the climate data distribution. The challenge is that climate extremes are inherently multivariate and high-dimensional. Therefore, the model choice is critical, as it must accurately capture the joint tail behaviour—the way these extreme variables occur together. Errors in modeling this tail dependence can lead to significant biases in attributing climate change's influence.
+Climate extremes are inherently multivariate: they occur together across many locations. An attribution study therefore has to capture the joint tail behaviour, meaning how strongly extremes at different sites are linked. Errors in this tail dependence carry through to the attribution results.
 
-This project employs a counterfactual causal inference framework, comparing the factual world (with human influence) against a counterfactual world (without human influence). Within this framework, we compare three distinct multivariate models designed to handle high-dimensional extreme data. Our objective is to estimate Attribution Ratios (ARs), which quantify the probability that human influence was necessary for the event's occurrence.
+{{< rawhtml >}}<figure class="d-figure d-figure-small">{{< /rawhtml >}}
+{{< research-fig "tail-dependence" >}}
+{{< rawhtml >}}<figcaption class="d-figure-caption"><b>Figure 1.</b> Dependence between two sites as events become more extreme (schematic). A rigid model keeps it constant, while a flexible model allows it to weaken.</figcaption></figure>{{< /rawhtml >}}
 
-### Goals
+We use a counterfactual causal framework, comparing the factual world (with human influence) with a counterfactual world (without it). Our main measure is the attribution ratio (AR), which compares the probability of the event in the two worlds.
 
-1. Sensitivity Analysis: We aim to show precisely how the choice of tail model in EEA affects the resulting causal attribution conclusion.
+## Method: three tail models
 
-2. Practical Guidance: We will offer concrete, practical guidance for selecting and validating appropriate tail models in this context, thereby enhancing the scientific rigor and reliability of future attribution studies.
-
----
-
-## Methodology: Comparing Three Multivariate Tail Models
-
-We employ a counterfactual causal inference framework, comparing three advanced multivariate models that represent different theoretical assumptions about extremal dependence.
-
-| Model | Core Concept & Assumption | Key Feature |
+| Model | Core concept | Key feature |
 | :--- | :--- | :--- |
-| **Multivariate GPD (mGPD)** | A peaks-over-threshold model built on an exponential random vector. | Assumes a **rigid dependence structure** (limited flexibility in how variables co-occur). |
-| **Exponential Factor Copula (eFCM)** | Uses a shared exponential factor ($V$) added to a Gaussian process to induce spatial dependence. | Provides **flexible dependence via mixing**, well-suited for regional extremes that decay with distance. |
-| **Huser-Wadsworth (HW) Model** | A multiplicative model that bridges two theoretical regimes (asymptotic independence and dependence). | A **unified, data-driven model** where parameter $\delta$ lets the data decide the strength of the tail link. |
+| **Multivariate GPD (mGPD)** | A peaks-over-threshold model built on an exponential random vector | **Rigid dependence** that stays the same at every level of extremeness |
+| **Exponential factor copula (eFCM)** | A shared exponential factor $V$ added to a Gaussian process | **Flexible dependence** that can weaken as events become more extreme |
+| **Huser–Wadsworth (HW)** | A multiplicative model that bridges asymptotic independence and dependence | A parameter $\delta$ lets **the data decide** the strength of the tail link |
 
-**Key Research Focus:** We measure the models' performance by estimating conditional dependence $\mathbb{P}(U_2 > u \mid U_1 > u)$ as $u \to 1$ and observing how significant model discrepancies (misspecification) propagate to the final AR estimates.
+We assess how well each model captures the conditional dependence $\mathbb{P}(U_2 > u \mid U_1 > u)$ as $u \to 1$, and how misspecification carries through to the AR estimates.
 
-## Core Findings from Simulation & Application
+## Results
 
-### A. Simulation Study: Impact of Model Misspecification
+### Simulations
 
-* **Critical Result:** Simulation Study 1 confirmed that misspecification of the **extremal dependence structure** leads to **substantial bias** in probability estimates ($\hat{p}$). Accurate marginal distributions alone are insufficient.
-* **Performance:** Study 2 showed that the **eFCM consistently outperforms the mGPD** in recovering the true tail probability, especially as the true underlying dependence strength increases. This validates the need for flexibility.
+- **Dependence matters more than margins**: Misspecifying the dependence structure leads to substantial bias in tail probabilities, while misspecifying the marginal distributions has minimal impact.
+- **Flexibility helps**: The eFCM recovers the true tail probability more accurately than the mGPD at every dependence strength we considered. The mGPD performs worst when dependence is weak.
 
-### B. Real Data Application: Multi-Region Attribution
+### Real data
 
-We applied the models to two distinct climate datasets: **European winter precipitation maxima** (CNRM model) and **U.S. daily precipitation** (ACCESS-CM2 model).
+We apply the models to two sets of climate model simulations. With the climate simulations held fixed, changing the tail model alone can change both the size and the sign of the attribution ratio.
 
-* **Model Fit:** The **eFCM** provided the best empirical fit for tail dependence in both regions, while the mGPD consistently showed overly strong, rigid dependence.
-* **Impact on ARs:** The model choice strongly influences the spatial pattern of attribution:
-    * **Rigid Tails (mGPD):** Produced overly smooth maps and consistently **overstated Attribution Ratios (ARs)** across broad regions.
-    * **Flexible Tails (eFCM/HW):** Revealed **realistic, regionally varying AR patterns**, aligning better with physical and regional climate insights.
+<div class="d-cards">
+  <div class="d-card">
+    <div class="d-card-tag">CNRM climate model</div>
+    <h4>Winter precipitation in Europe</h4>
+    <p>Weekly maxima at 433 locations, 1985–2014. Overall, the mGPD suggests that human activity lowered the risk of extremes, while the eFCM suggests that it raised it.</p>
+  </div>
+  <div class="d-card">
+    <div class="d-card-tag">ACCESS-CM2 climate model</div>
+    <h4>Precipitation in the United States</h4>
+    <p>Weekly maxima at 251 locations, 1981–2014. The mGPD gives strongly polarised ratios, often suggesting a lower risk over wide areas. The eFCM and HW models show mixed regional patterns, with the eFCM the more conservative of the two.</p>
+  </div>
+</div>
 
-**Application Conclusion:** Rigid tail assumptions severely bias attribution results. Flexible models are essential to reveal the true regional contrasts in the influence of climate change.
+In both regions the eFCM and HW models track the observed tail dependence more closely than the mGPD, which tends to overestimate it. The rigid mGPD produces smooth but often inflated attribution ratios, while the eFCM gives more nuanced spatial patterns with narrower confidence intervals. The HW model also captures spatial variation, but it fits the marginal distributions less well and its parameter $\delta$ is hard to estimate.
 
+These are case studies of how sensitive attribution is to the tail model, not general attribution statements for the two regions.
 
-## Conclusions and Guidance
+### Practical guidance
 
-### Key Conclusions
+- **Prioritise the dependence structure.** It matters far more for attribution than precise modelling of the margins.
+- **Check the fit.** Support tail assumptions with diagnostics of both the margins and the extremal dependence, such as plots of the conditional probability above.
+- **Compare several tail models.** Avoid relying on one rigid or default choice, and prefer models that allow flexible extremal dependence.
 
-* **Tail Dependence Matters:** Attribution results depend critically on how joint extremes are modeled; **misspecifying the tail structure can bias or reverse conclusions.**
-* **Model Flexibility Improves Credibility:** **eFCM/HW** fit tails well; **mGPD** overstates ARs. Choosing the right extremal dependence model is **essential for credible EEA.**
+## Recognition
 
-### Practical Guidance for Future EEA Studies
+This work received 3rd place in the IASC Data Analysis Competition, presented at the ISI World Statistics Congress 2025. It was also presented at the STOR-i Extremes Workshop, the Research Students' Conference 2023 and the RSS International Conference 2025.
 
-| Tip | Rationale |
-| :--- | :--- |
-| **Prioritise Dependence Structure.** | Simulation results show dependence error is the dominant source of bias in probability estimation. |
-| **Do Not Trust Margins Alone.** | Good marginal fit does not guarantee a realistic tail dependence structure. |
-| **Prefer Robust Models.** | Choose models with built-in flexibility (like eFCM or HW) that yield more stable AR estimates and narrower uncertainty intervals. |
-| **Choose Interpretability.** | Select models that produce scientifically defensible and usable AR patterns. |
-
-## Impact & Recognition
-
-This project has led to significant outputs and recognition within the statistical and climate communities.
-
-* 📄 **Journal Article** *"On the importance of tail assumptions in climate extreme event attribution"* has been published in **Climatic Change** (2026).
-    [doi:10.1007/s10584-026-04366-3](https://doi.org/10.1007/s10584-026-04366-3) | [arXiv:2507.14019](https://arxiv.org/abs/2507.14019)
-* 🧰 **Software Release** Developed and released the **eFCM R package on CRAN**.
-* 🏆 **Major Award:** Received the **3rd Place Award** in the IASC Data Analysis Competition, resulting in an invited talk and award ceremony at the **ISI World Statistics Congress 2025**.
-* 🏅 **Presentations:** Talks (WSC 2025 - Travel grant awarded, STOR-i Extremes Workshop, RSC 2023 - Travel grant recipient) and poster (RSS 2025).
+<div class="d-cta">
+  <h3 style="margin-top:0;">Read the paper</h3>
+  <p style="margin-bottom:0;"><em>On the importance of tail assumptions in climate extreme event attribution</em>, Climatic Change, 2026. The eFCM is available as an R package on CRAN.</p>
+  <div class="d-cta-buttons">
+    <a class="d-btn d-btn-primary" href="https://doi.org/10.1007/s10584-026-04366-3" target="_blank" rel="noopener">Climatic Change</a>
+    <a class="d-btn d-btn-ghost" href="https://arxiv.org/abs/2507.14019" target="_blank" rel="noopener">arXiv</a>
+    <a class="d-btn d-btn-ghost" href="https://cran.r-project.org/package=eFCM" target="_blank" rel="noopener">R package</a>
+    <a class="d-btn d-btn-ghost" href="https://github.com/MengranLi-git/tail-eea" target="_blank" rel="noopener">Code</a>
+  </div>
+</div>

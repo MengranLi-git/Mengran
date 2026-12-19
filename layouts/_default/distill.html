@@ -25,21 +25,36 @@
           </div>
         {{ end }}
 
-        {{ with .Date }}
+        {{ if .Params.hero_status }}
+          <div class="distill-meta-block">
+            <div class="distill-meta-label">Status</div>
+            <div class="distill-meta-value">{{ .Params.project_status | markdownify }}</div>
+          </div>
+        {{ else }}{{ with .Date }}
           <div class="distill-meta-block">
             <div class="distill-meta-label">Published</div>
             <div class="distill-meta-value">{{ .Format "January 2, 2006" }}</div>
           </div>
-        {{ end }}
+        {{ end }}{{ end }}
 
         {{ with .Params.paper_url }}
           <div class="distill-meta-block">
             <div class="distill-meta-label">Paper</div>
             <div class="distill-meta-value">
-              <a href="{{ . }}" target="_blank" rel="noopener">arXiv</a>
+              <a href="{{ . }}" target="_blank" rel="noopener">{{ $.Params.paper_label | default "arXiv" }}</a>
               {{ with $.Params.paper_pdf }}
                 &nbsp;·&nbsp;<a href="{{ . }}" target="_blank" rel="noopener">PDF</a>
               {{ end }}
+            </div>
+          </div>
+        {{ end }}
+
+        {{ if or .Params.code_url .Params.software_url }}
+          <div class="distill-meta-block">
+            <div class="distill-meta-label">Code</div>
+            <div class="distill-meta-value">
+              {{ with .Params.code_url }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
+              {{ with .Params.software_url }}&nbsp;·&nbsp;<a href="{{ . }}" target="_blank" rel="noopener">R package</a>{{ end }}
             </div>
           </div>
         {{ end }}
@@ -191,6 +206,10 @@
     height: auto;
     min-width: 620px;
   }
+  .d-figure-small svg { min-width: 0; max-width: 420px; margin: 0 auto; }
+  .d-figure-small text { font-family: var(--fonts-eureka); font-size: 12px; fill: var(--d-muted); }
+  .d-figure-small .hi { fill: var(--d-text); font-weight: 600; }
+
   .d-figure-caption {
     font-size: 0.88rem;
     color: var(--d-muted);
